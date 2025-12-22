@@ -1,0 +1,32 @@
+version: 2
+
+updates:
+  # ===============================
+  # GitHub Actions dependencies
+  # ===============================
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "UTC"
+
+    # Group all action updates into a single PR
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+    # Reduce noise
+    open-pull-requests-limit: 5
+    rebase-strategy: "auto"
+
+    # PR metadata
+    labels:
+      - "dependencies"
+      - "github-actions"
+
+    commit-message:
+      prefix: "chore"
+      include: "scope"

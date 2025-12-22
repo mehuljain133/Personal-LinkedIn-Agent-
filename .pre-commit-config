@@ -1,0 +1,32 @@
+# Pre-commit configuration for linting, formatting, and YAML checks
+# Docs: https://pre-commit.com/
+
+repos:
+  # ===============================
+  # General pre-commit hooks
+  # ===============================
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      # Check YAML files for syntax errors
+      - id: check-yaml
+
+      # Ensure files end with a newline
+      - id: end-of-file-fixer
+        exclude: ^tests/snapshots
+
+      # Remove trailing whitespace
+      - id: trailing-whitespace
+
+  # ===============================
+  # Ruff - Python linter & formatter
+  # ===============================
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.1.0
+    hooks:
+      # Run Ruff linter with auto-fix
+      - id: ruff
+        args: [--fix]
+
+      # Run Ruff code formatter
+      - id: ruff-format

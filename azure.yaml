@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: personal-linkedin-agent
+
+metadata:
+  template: personal-linkedin-agent@0.0.1
+  # Versioning ensures reproducible template usage
+
+hooks:
+  # ===============================
+  # Post-provisioning scripts
+  # ===============================
+  postprovision:
+    windows:
+      shell: pwsh
+      run: ./infra/write_dot_env.ps1
+      interactive: false       # Run non-interactively
+      continueOnError: false   # Fail if script fails
+
+    posix:
+      shell: sh
+      run: ./infra/write_dot_env.sh
+      interactive: false       # Run non-interactively
+      continueOnError: false   # Fail if script fails

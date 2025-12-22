@@ -1,0 +1,18 @@
+[tool.ruff]
+# Maximum line length before wrapping
+line-length = 1000
+
+# Target Python version
+target-version = "py310"
+
+# Error/warning codes to include in linting
+lint.select = ["E", "F", "I", "UP"]
+
+# Codes to ignore (e.g., docstring style D203)
+lint.ignore = ["D203"]
+
+# Optional enhancements you can consider:
+# Enable automatic fixing:
+# fix = true
+# Specify source directories if not the project root:
+# src = ["your_package"]

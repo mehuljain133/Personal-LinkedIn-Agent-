@@ -1,0 +1,9 @@
+azure-identity
+openai>=1.108.1
+python-dotenv
+rich
+dotenv-azd
+aiohttp
+playwright
+pydantic-ai==1.0.0b1
+pydantic-evals
